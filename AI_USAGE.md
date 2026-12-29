@@ -48,3 +48,20 @@ AI được sử dụng để hỗ trợ:
   ```
 - Tính tái lập được kiểm chứng trực tiếp trong notebook bằng `df_206005727.equals(df_sample_check_206005727)`.
 - Hạn chế còn tồn tại: Tệp `Huong_Dan_Lam_Bai_Sinh_Vien.docx` không có sẵn trong workspace khi thực hiện nên AI bám theo bản mô tả yêu cầu chi tiết do người dùng cung cấp trong prompt.
+
+## 6. Cập nhật Giai đoạn 2 — Biên soạn báo cáo học thuật Microsoft Word (`.docx`)
+
+Trong Giai đoạn 2 (2026-12-28), công cụ AI Antigravity tiếp tục được sử dụng để hỗ trợ chuyển hóa kết quả thực hành từ notebook thành báo cáo tiểu luận học thuật tiếng Việt `report/BaoCao_TieuLuan_206005727.docx`:
+
+| Công việc | Nội dung AI hỗ trợ | Kết quả | Trạng thái kiểm chứng |
+|---|---|---|---|
+| Kiểm tra nguồn dữ liệu | Đọc và đối chiếu `BaiThucHanh_206005727.ipynb`, `owid-energy-data.csv`, `figures/`, `README.md`, `AI_USAGE.md`. | Xác nhận 13 biểu đồ thực tế (6 tĩnh + 7 Plotly), không có `Huong_Dan_Lam_Bai_Sinh_Vien.docx`, `MASTER_PROMPT.md` và `PROMPTING_LOG.md` giai đoạn 1. | Đã kiểm chứng tự động bằng Python. |
+| Xuất ảnh độ phân giải cao | Sao chép 5 ảnh tĩnh sạch, tái xuất ảnh `report/figures/03_comparison_barplot.png` (sửa lỗi hiển thị chuỗi `%,.0f TWh` trên ảnh gốc mà không sửa notebook), xuất 7 biểu đồ Plotly bằng Kaleido, tạo 3 hình minh họa bổ sung (sơ đồ quy trình, so sánh `log1p`, đánh dấu ngoại lệ `China 2024`). | 16 ảnh PNG sắc nét trong `report/figures/`. | Đã kiểm tra trực quan ảnh mẫu. |
+| Tạo báo cáo Word `.docx` | Sinh tệp `report/BaoCao_TieuLuan_206005727.docx` bằng `python-docx` theo chuẩn A4, lề 3–2–2–2 cm, Times New Roman xuyên suốt, nội dung 14 pt giãn dòng 1.5, trang bìa đầu trống hoàn toàn, đánh số trang tự động `PAGE` từ trang 1 sau bìa, trường `TOC` tự động, 6 chương, Tài liệu tham khảo IEEE và 2 phụ lục. | Tệp `.docx` hoàn chỉnh, có thể chỉnh sửa trực tiếp trong Microsoft Word. | Đã kết xuất PDF bằng LibreOffice và kiểm tra bố cục trang. |
+| Ghi nhận tài liệu | Tạo `MASTER_PROMPT_REPORT.md`, `PROMPTING_LOG.md` và cập nhật `AI_USAGE.md`. | Đầy đủ hồ sơ công khai AI và nhật ký prompt Giai đoạn 2. | Cần sinh viên rà soát lần cuối. |
+
+**Nội dung sinh viên CẦN tự thực hiện trước khi nộp báo cáo:**
+1. Thiết kế trang bìa chính thức tại trang đầu tiên đang để trống.
+2. Mở tệp `report/BaoCao_TieuLuan_206005727.docx` trong Microsoft Word, nhấn chuột phải vào vùng **Mục lục** → chọn **Update Field** để Word tính lại số trang chính xác.
+3. Đối chiếu toàn bộ báo cáo với tệp hướng dẫn gốc `Huong_Dan_Lam_Bai_Sinh_Vien.docx` và rà soát lại văn phong cá nhân.
+4. *(Tùy chọn)* Sửa lại chuỗi định dạng nhãn `ax.bar_label(..., labels=[...])` trong notebook gốc nếu muốn tệp `figures/03_comparison_barplot.png` ngoài thư mục `report/` cũng hết lỗi `%,.0f TWh`.
